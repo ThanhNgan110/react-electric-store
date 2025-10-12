@@ -5,14 +5,14 @@ import type { Todo } from '../../types'
 
 interface TodoContentProps {
 	pageNumber: number
-	sourceTab: string
 }
 
-const TodoContent = ({ pageNumber, sourceTab }: TodoContentProps) => {
+const TodoContent = ({ pageNumber }: TodoContentProps) => {
 	const { dataSource } = useTable({
-		source: sourceTab,
+		source: 'todos',
 		page: pageNumber,
 	})
+
 	return (
 		<TableBasic<Todo>
 			headers={['id', 'title', 'completed']}

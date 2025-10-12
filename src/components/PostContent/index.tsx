@@ -7,12 +7,11 @@ import type { Post } from '../../types'
 
 interface PostContentProps {
 	pageNumber: number
-	sourceTab: string
 }
 
-const PostContent = ({ pageNumber, sourceTab }: PostContentProps) => {
+const PostContent = ({ pageNumber }: PostContentProps) => {
 	const { dataSource } = useTable({
-		source: sourceTab,
+		source: 'posts',
 		page: pageNumber,
 	})
 

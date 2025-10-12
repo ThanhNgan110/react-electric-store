@@ -5,9 +5,9 @@ import { Theme } from '@radix-ui/themes'
 import '@radix-ui/themes/styles.css'
 
 createRoot(document.getElementById('root')!).render(
-	<StrictMode>
+	// <StrictMode>
 		<Theme>
 			<App />
 		</Theme>
-	</StrictMode>,
+	// </StrictMode>,
 )

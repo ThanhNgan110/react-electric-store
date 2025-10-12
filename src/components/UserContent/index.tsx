@@ -5,12 +5,11 @@ import type { User } from '../../types'
 
 interface UserContentProps {
 	pageNumber: number
-	sourceTab: string
 }
 
-const UserContent = ({ pageNumber, sourceTab }: UserContentProps) => {
+const UserContent = ({ pageNumber }: UserContentProps) => {
 	const { dataSource } = useTable({
-		source: sourceTab,
+		source: 'users',
 		page: pageNumber,
 	})
 

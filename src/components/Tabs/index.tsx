@@ -10,6 +10,7 @@ interface TabsContentProps {
 }
 
 const TabsContent = ({ sourceTab, pageNumber, onChangeTab }: TabsContentProps) => {
+	console.log('sourceTab: ', sourceTab)
 	return (
 		<Tabs.Root value={sourceTab} onValueChange={onChangeTab}>
 			<Tabs.List>
@@ -20,15 +21,15 @@ const TabsContent = ({ sourceTab, pageNumber, onChangeTab }: TabsContentProps) =
 
 			<Box pt="3">
 				<Tabs.Content value="todos">
-					<TodoContent pageNumber={pageNumber} sourceTab={sourceTab} />
+					{sourceTab === 'todos' && <TodoContent pageNumber={pageNumber} />}
 				</Tabs.Content>
 
 				<Tabs.Content value="users">
-					<UserContent pageNumber={pageNumber} sourceTab={sourceTab} />
+					{sourceTab === 'users' && <UserContent pageNumber={pageNumber} />}
 				</Tabs.Content>
 
 				<Tabs.Content value="posts">
-					<PostContent pageNumber={pageNumber} sourceTab={sourceTab} />
+					{sourceTab === 'posts' && <PostContent pageNumber={pageNumber} />}
 				</Tabs.Content>
 			</Box>
 		</Tabs.Root>
